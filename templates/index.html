@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>網址 QR Code 產生器</title>
+  <style>
+    :root { font-family: system-ui, sans-serif; color: #172033; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; background: #f4f7fb; }
+    main { width: min(100%, 560px); padding: clamp(24px, 6vw, 40px); background: white; border-radius: 20px; box-shadow: 0 18px 50px #1720331f; }
+    h1 { margin: 0 0 8px; font-size: clamp(1.65rem, 6vw, 2.2rem); }
+    .intro, .url { color: #526079; overflow-wrap: anywhere; }
+    label { display: block; margin: 24px 0 8px; font-weight: 700; }
+    input, button { width: 100%; min-height: 48px; border-radius: 10px; font: inherit; }
+    input { padding: 11px 13px; border: 1px solid #b8c2d4; }
+    input:focus { outline: 3px solid #bcd7ff; border-color: #1769d2; }
+    button { margin-top: 12px; border: 0; background: #1769d2; color: white; font-weight: 700; cursor: pointer; }
+    .error { padding: 12px; border-radius: 10px; background: #fff0f0; color: #a11d27; }
+    .result { margin-top: 28px; padding-top: 24px; border-top: 1px solid #e2e7ef; text-align: center; }
+    .result img { width: min(100%, 300px); height: auto; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>網址 QR Code 產生器</h1>
+    <p class="intro">輸入完整的 HTTP 或 HTTPS 網址，即可產生 QR Code。</p>
+    <form method="post">
+      <label for="url">網址</label>
+      <input id="url" name="url" type="url" value="{{ url }}" placeholder="https://example.com" required>
+      <button type="submit">產生 QR Code</button>
+    </form>
+    {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+    {% if qr_data_uri %}
+      <section class="result" aria-live="polite">
+        <h2>你的 QR Code</h2>
+        <img src="{{ qr_data_uri }}" alt="網址 {{ url }} 的 QR Code">
+        <p class="url">{{ url }}</p>
+      </section>
+    {% endif %}
+  </main>
+</body>
+</html>
