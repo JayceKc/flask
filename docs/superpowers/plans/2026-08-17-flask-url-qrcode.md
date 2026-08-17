@@ -255,7 +255,7 @@ def index():
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=False)
 ```
 
 - [ ] **Step 4: Create `templates/index.html`**

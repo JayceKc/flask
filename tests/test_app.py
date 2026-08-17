@@ -1,6 +1,9 @@
 import base64
+import runpy
+from pathlib import Path
 
 import pytest
+from flask import Flask
 
 from app import app, generate_qr_data_uri, validate_url
 
@@ -73,3 +76,15 @@ def test_generation_failure_returns_generic_error(client, monkeypatch):
     body = client.post("/", data={"url": "https://example.com"}).get_data(as_text=True)
     assert "QR Code 產生失敗，請稍後再試。" in body
     assert "sensitive internal detail" not in body
+
+
+def test_direct_startup_disables_debug_mode(monkeypatch):
+    run_calls = []
+
+    def capture_run(self, *args, **kwargs):
+        run_calls.append(kwargs)
+
+    monkeypatch.setattr(Flask, "run", capture_run)
+    runpy.run_path(Path(__file__).parents[1] / "app.py", run_name="__main__")
+
+    assert run_calls == [{"debug": False}]
