@@ -10,7 +10,7 @@
 
 ## Global Constraints
 
-- Accept only URLs whose scheme is exactly `http` or `https` and which have a hostname.
+- Accept only URLs whose normalized scheme is exactly `http` or `https` and which have a hostname.
 - Never add a missing scheme, visit submitted URLs, persist data, or expose stack traces.
 - Keep Jinja autoescaping enabled.
 - Do not add downloads, history, copy actions, accounts, or a public image API.

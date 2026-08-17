@@ -5,7 +5,9 @@ import pytest
 from app import generate_qr_data_uri, validate_url
 
 
-@pytest.mark.parametrize("url", ["http://example.com", "https://example.com/path?q=1"])
+@pytest.mark.parametrize(
+    "url", ["http://example.com", "https://example.com/path?q=1", "HTTP://example.com"]
+)
 def test_validate_url_accepts_http_and_https(url):
     assert validate_url(url) == (url, None)
 
